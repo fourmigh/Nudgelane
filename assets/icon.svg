@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="title desc">
+  <title id="title">Nudgelane · 引鹿</title>
+  <desc id="desc">深青色圆角方形图标：一只正面鹿头，鹿角之间的金色小径通向北极星，寓意指引方向。</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#176B6B"/>
+      <stop offset="0.55" stop-color="#0E3D47"/>
+      <stop offset="1" stop-color="#092430"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="33%" r="58%">
+      <stop offset="0" stop-color="#9BE3D0" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#9BE3D0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD98A"/>
+      <stop offset="1" stop-color="#E9A53F"/>
+    </linearGradient>
+    <linearGradient id="ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FCF8EC"/>
+      <stop offset="1" stop-color="#EADFC7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <rect width="1024" height="1024" rx="228" fill="url(#glow)"/>
+
+  <!-- 背景微光点 -->
+  <g fill="url(#gold)" opacity="0.38">
+    <circle cx="212" cy="276" r="7"/>
+    <circle cx="822" cy="250" r="6"/>
+    <circle cx="188" cy="476" r="5"/>
+    <circle cx="850" cy="420" r="5"/>
+    <circle cx="244" cy="744" r="5"/>
+    <circle cx="792" cy="760" r="6"/>
+  </g>
+
+  <!-- 鹿角 -->
+  <g fill="none" stroke="#F4ECD8" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 右角 -->
+    <path d="M566 398 C 608 352 640 292 644 228 C 647 178 634 136 616 96"/>
+    <path d="M638 188 C 672 172 696 140 708 100"/>
+    <path d="M624 296 C 670 286 708 256 726 212"/>
+    <!-- 左角（镜像） -->
+    <g transform="translate(1024 0) scale(-1 1)">
+      <path d="M566 398 C 608 352 640 292 644 228 C 647 178 634 136 616 96"/>
+      <path d="M638 188 C 672 172 696 140 708 100"/>
+      <path d="M624 296 C 670 286 708 256 726 212"/>
+    </g>
+  </g>
+
+  <!-- 耳朵 -->
+  <g fill="#EFE5CE">
+    <path d="M578 430 C 626 412 662 382 684 338 C 640 342 598 368 566 410 Z"/>
+    <path d="M446 430 C 398 412 362 382 340 338 C 384 342 426 368 458 410 Z"/>
+  </g>
+
+  <!-- 鹿头与颈胸（半身剪影，底部圆润收尾） -->
+  <path d="M512 388 C 456 388 414 424 404 486 C 396 540 420 588 456 614 C 450 664 438 704 414 744 C 380 800 360 852 358 902 C 400 932 456 946 512 946 C 568 946 624 932 666 902 C 664 852 644 800 610 744 C 586 704 574 664 568 614 C 604 588 628 540 620 486 C 610 424 568 388 512 388 Z" fill="url(#ivory)"/>
+
+  <!-- 眼睛、鼻子 -->
+  <g fill="#0A2832">
+    <circle cx="468" cy="512" r="11"/>
+    <circle cx="556" cy="512" r="11"/>
+    <path d="M496 648 Q512 638 528 648 Q532 666 512 680 Q492 666 496 648 Z"/>
+  </g>
+
+  <!-- 眉心星、金色小径、北极星（引路） -->
+  <path d="M512 436 C 515 449 521 455 534 458 C 521 461 515 467 512 480 C 509 467 503 461 490 458 C 503 455 509 449 512 436 Z" fill="url(#gold)"/>
+  <path d="M512 372 C 544 326 480 286 512 238 C 526 216 512 200 512 188" fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round" stroke-dasharray="2 36"/>
+  <path d="M512 64 C 519 96 534 111 566 118 C 534 125 519 140 512 172 C 505 140 490 125 458 118 C 490 111 505 96 512 64 Z" fill="url(#gold)"/>
+</svg>
