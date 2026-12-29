@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+
 # Nudgelane · 引鹿
 
 > 哪条路该通，轻轻告诉你。  
@@ -72,9 +74,18 @@ Nudgelane/
 - **独立品牌**：Nudgelane 是独立项目，与 MetaCubeX、Outline/Jigsaw 官方无关；“支持 Outline 访问密钥”“基于 mihomo 内核”
   仅用于描述兼容性。
 
-## 许可与致谢
+## 许可
 
-- 项目许可证尚未最终确定（计划开源；如果分发或内嵌 mihomo 二进制/库，需遵守其 **GPL-3.0** 许可并附带相应声明与源码获取方式）。
+本项目以 [GNU General Public License v3.0 or later](LICENSE)（[GPL-3.0-or-later](https://spdx.org/licenses/GPL-3.0-or-later.html)）授权。
+
+Copyright (C) 2026 fourmigh
+
+- 你可以按 GPL-3.0-or-later 的条款自由使用、修改和分发本项目；对外分发时请附带 [LICENSE](LICENSE) 并提供对应源码。
+- 如果本项目分发或内嵌 [mihomo](https://github.com/MetaCubeX/mihomo) 二进制/库，相关部分同时遵循其 **GPL-3.0** 许可，需附带许可证与对应源码获取方式；第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 当前仓库尚未包含 mihomo 的源码或二进制。
+
+## 致谢
+
 - 感谢 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)（代理内核）与
   [Outline](https://getoutline.org/)（访问密钥与 `ss://` 使用习惯）等开源项目。
 - mihomo / Clash / Outline 等名称归各自项目与权利人所有，本项目名称不包含上述名称，也不代表与它们存在关联或获得背书。
