@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "description": "Nudgelane 静态 Outline ss:// 密钥解析测试向量（Nudgelane 与 Android 端共用；字段与 expectError 对应 core/outline 的 OutlineKey / OutlineError）",
+  "cases": [
+    {
+      "name": "sip002_base64_userinfo",
+      "input": "ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpzZWNyZXQtcGFzcw==@example.com:443/?outline=1#Outline%20HK",
+      "expect": {
+        "host": "example.com",
+        "port": 443,
+        "method": "chacha20-ietf-poly1305",
+        "password": "secret-pass",
+        "name": "Outline HK",
+        "warnings": []
+      }
+    },
+    {
+      "name": "sip002_plain_userinfo_ipv6",
+      "input": "ss://aes-256-gcm:p%40ss%2Bword@[2001:db8::1]:8388#My%20Node",
+      "expect": {
+        "host": "2001:db8::1",
+        "port": 8388,
+        "method": "aes-256-gcm",
+        "password": "p@ss+word",
+        "name": "My Node",
+        "warnings": []
+      }
+    },
+    {
+      "name": "legacy_base64",
+      "input": "ss://YWVzLTEyOC1nY206bGVnYWN5LXBhc3NAMTk4LjUxLjEwMC4xMDoxMjM0NQ==#Legacy",
+      "expect": {
+        "host": "198.51.100.10",
+        "port": 12345,
+        "method": "aes-128-gcm",
+        "password": "legacy-pass",
+        "name": "Legacy",
+        "warnings": []
+      }
+    },
+    {
+      "name": "sip002_urlsafe_base64_unpadded",
+      "input": "ss://YWVzLTE5Mi1nY206cHcvPj9-Kw@example.org:9000",
+      "expect": {
+        "host": "example.org",
+        "port": 9000,
+        "method": "aes-192-gcm",
+        "password": "pw/>?~+",
+        "name": "example.org:9000",
+        "warnings": []
+      }
+    },
+    {
+      "name": "prefix_ignored_with_warning",
+      "input": "ss://YWVzLTI1Ni1nY206cHc=@example.net:8080/?outline=1&prefix=%5B%3A%3A1%5D#WithPrefix",
+      "expect": {
+        "host": "example.net",
+        "port": 8080,
+        "method": "aes-256-gcm",
+        "password": "pw",
+        "name": "WithPrefix",
+        "warnings": ["prefix_ignored"]
+      }
+    },
+    {
+      "name": "plugin_ignored_with_warning",
+      "input": "ss://YWVzLTI1Ni1nY206cHc=@example.net:8080/?plugin=obfs-local%3Bobfs%3Dhttp#WithPlugin",
+      "expect": {
+        "host": "example.net",
+        "port": 8080,
+        "method": "aes-256-gcm",
+        "password": "pw",
+        "name": "WithPlugin",
+        "warnings": ["plugin_ignored"]
+      }
+    },
+    {
+      "name": "dynamic_ssconf_rejected",
+      "input": "ssconf://example.com/subscription/abcdef",
+      "expectError": "dynamic_key_unsupported"
+    },
+    {
+      "name": "not_ss_scheme",
+      "input": "https://example.com/ss",
+      "expectError": "not_ss"
+    },
+    {
+      "name": "empty_input",
+      "input": "   ",
+      "expectError": "empty_input"
+    },
+    {
+      "name": "legacy_invalid_base64",
+      "input": "ss://!!!not-base64!!!",
+      "expectError": "invalid_encoding"
+    },
+    {
+      "name": "unsupported_cipher",
+      "input": "ss://bm90LWEtY2lwaGVyOnB3@example.com:1234#BadCipher",
+      "expectError": "unsupported_method"
+    },
+    {
+      "name": "port_out_of_range",
+      "input": "ss://YWVzLTI1Ni1nY206cHc=@example.com:99999#BadPort",
+      "expectError": "invalid_endpoint"
+    },
+    {
+      "name": "missing_port",
+      "input": "ss://YWVzLTI1Ni1nY206cHc=@example.com#NoPort",
+      "expectError": "invalid_endpoint"
+    },
+    {
+      "name": "missing_password",
+      "input": "ss://YWVzLTI1Ni1nY206@example.com:443#NoPass",
+      "expectError": "missing_credentials"
+    }
+  ]
+}

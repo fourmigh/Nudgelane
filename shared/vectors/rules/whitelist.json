@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "description": "Nudgelane 按应用白名单规则生成测试向量：名单内应用走代理，其余直连",
+  "providerName": "app-whitelist",
+  "rules": [
+    "MATCH,PROXY"
+  ],
+  "cases": [
+    {
+      "name": "sorted_deduplicated",
+      "packages": ["com.example.b", "com.example.a", " com.example.b ", "com.example.a"],
+      "expectPayload": [
+        "PROCESS-NAME,com.example.a",
+        "PROCESS-NAME,com.example.b"
+      ]
+    },
+    {
+      "name": "invalid_packages_dropped",
+      "packages": ["com.example.ok", "bad package", "nodot", "", "com.123"],
+      "expectPayload": [
+        "PROCESS-NAME,com.123",
+        "PROCESS-NAME,com.example.ok"
+      ]
+    },
+    {
+      "name": "empty_list",
+      "packages": [],
+      "expectPayload": []
+    }
+  ]
+}
